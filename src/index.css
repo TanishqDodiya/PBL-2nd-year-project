@@ -1,0 +1,219 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800&family=DM+Sans:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 60 100% 97%;
+    --foreground: 240 6% 10%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 240 6% 10%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 240 6% 10%;
+
+    --primary: 153 46% 18%;
+    --primary-foreground: 60 100% 97%;
+
+    --secondary: 45 93% 53%;
+    --secondary-foreground: 240 6% 10%;
+
+    --muted: 48 44% 90%;
+    --muted-foreground: 153 20% 35%;
+
+    --accent: 48 100% 89%;
+    --accent-foreground: 153 46% 18%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 48 30% 82%;
+    --input: 48 30% 82%;
+    --ring: 153 46% 18%;
+
+    --radius: 0.75rem;
+
+    --sidebar-background: 153 46% 12%;
+    --sidebar-foreground: 60 100% 97%;
+    --sidebar-primary: 45 93% 53%;
+    --sidebar-primary-foreground: 240 6% 10%;
+    --sidebar-accent: 153 40% 20%;
+    --sidebar-accent-foreground: 60 100% 97%;
+    --sidebar-border: 153 30% 25%;
+    --sidebar-ring: 45 93% 53%;
+
+    --success: 142 71% 45%;
+    --success-foreground: 0 0% 100%;
+    --warning: 45 93% 53%;
+    --warning-foreground: 240 6% 10%;
+
+    --font-display: 'Playfair Display', serif;
+    --font-body: 'DM Sans', sans-serif;
+  }
+
+  .dark {
+    --background: 153 30% 6%;
+    --foreground: 60 100% 97%;
+    --card: 153 25% 10%;
+    --card-foreground: 60 100% 97%;
+    --popover: 153 25% 10%;
+    --popover-foreground: 60 100% 97%;
+    --primary: 45 93% 53%;
+    --primary-foreground: 153 46% 12%;
+    --secondary: 153 46% 18%;
+    --secondary-foreground: 60 100% 97%;
+    --muted: 153 20% 15%;
+    --muted-foreground: 48 30% 70%;
+    --accent: 153 30% 20%;
+    --accent-foreground: 60 100% 97%;
+    --destructive: 0 62% 30%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 153 20% 20%;
+    --input: 153 20% 20%;
+    --ring: 45 93% 53%;
+    --sidebar-background: 153 30% 5%;
+    --sidebar-foreground: 60 100% 97%;
+    --sidebar-primary: 45 93% 53%;
+    --sidebar-primary-foreground: 153 46% 12%;
+    --sidebar-accent: 153 25% 12%;
+    --sidebar-accent-foreground: 60 100% 97%;
+    --sidebar-border: 153 20% 15%;
+    --sidebar-ring: 45 93% 53%;
+    --success: 142 71% 45%;
+    --success-foreground: 0 0% 100%;
+    --warning: 45 93% 53%;
+    --warning-foreground: 240 6% 10%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: var(--font-body);
+  }
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+  }
+}
+
+@layer utilities {
+  .font-display {
+    font-family: var(--font-display);
+  }
+  .font-body {
+    font-family: var(--font-body);
+  }
+}
+
+/* Grain texture overlay */
+.grain-overlay::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  opacity: 0.03;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Shimmer skeleton */
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+.skeleton-shimmer {
+  background: linear-gradient(90deg, hsl(var(--muted)) 25%, hsl(var(--accent)) 50%, hsl(var(--muted)) 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+}
+
+/* Page transitions */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.page-enter {
+  animation: fadeIn 0.3s ease-out;
+}
+
+/* Toast styles */
+.toast-success {
+  @apply bg-primary text-primary-foreground;
+}
+.toast-error {
+  @apply bg-destructive text-destructive-foreground;
+}
+
+/* Hero wheat sway */
+@keyframes wheatSway {
+  from { transform: rotate(-4deg); }
+  to   { transform: rotate(4deg); }
+}
+
+/* Hero fade-in-up */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Bounce arrow */
+@keyframes bounce {
+  0%, 100% { transform: translateX(-50%) translateY(0); }
+  50%       { transform: translateX(-50%) translateY(8px); }
+}
+
+/* Marquee ticker */
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+
+/* Card hover lift */
+.card-hover {
+  transition: transform 200ms ease, box-shadow 200ms ease;
+}
+.card-hover:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 28px rgba(0,0,0,0.12);
+}
+
+/* Offer/negotiation card left border hover */
+.neg-card {
+  border-left: 3px solid transparent;
+  transition: border-color 200ms ease;
+}
+.neg-card:hover {
+  border-left-color: hsl(var(--primary));
+}
+
+/* Button micro-animations */
+.btn-micro {
+  transition: transform 150ms ease;
+}
+.btn-micro:hover  { transform: scale(1.02); }
+.btn-micro:active { transform: scale(0.98); }
+
+/* Notification badge */
+.notif-badge {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  min-width: 18px;
+  height: 18px;
+  background: #EF4444;
+  color: white;
+  font-size: 10px;
+  font-weight: 700;
+  border-radius: 9999px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 4px;
+  line-height: 1;
+}
